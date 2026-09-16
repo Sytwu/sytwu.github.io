@@ -174,6 +174,24 @@
 
     app.innerHTML = parts.join("");
     setupNewsFilters();
+    setupLazyVideos();
+  }
+
+  // Only load and play thumbnail videos while they are on screen. Without this
+  // every card video downloads and decodes at page load, which makes scrolling janky.
+  function setupLazyVideos() {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.src;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+    }, { rootMargin: "200px" });
+    document.querySelectorAll("video[data-src]").forEach((v) => io.observe(v));
   }
 
   // A publication/project card. `subline` is the italic line (venue or role).
@@ -183,9 +201,9 @@
     out.push('<div class="card-thumb">');
     if (p.video) {
       out.push(
-        '<video src="' +
+        '<video data-src="' +
           attr(p.video) +
-          '" autoplay muted loop playsinline ' +
+          '" muted loop playsinline preload="none" ' +
           'onerror="this.parentNode.classList.add(\'noimg\');this.remove()"></video>'
       );
     } else if (p.image) {

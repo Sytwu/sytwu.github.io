@@ -330,7 +330,7 @@ ul.news li:last-child { margin-bottom: 0; }
 
 /* Reusable emphasis you can drop into any HTML-enabled field in data.json,
    e.g. venue/description: <span class="red-bold">Oral Presentation</span> */
-.red-bold { color: #d00000; font-weight: 700; }
+.red-bold { color: #d00000; font-weight: 700; font-style: normal; }
 
 /* ---- States ---- */
 .loading { color: var(--muted); }
