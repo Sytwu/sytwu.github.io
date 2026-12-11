@@ -463,32 +463,30 @@
     }
   ],
   "cv": {
-    "_comment": "CV-only data, read by cv/build_cv.py and ignored by the site. 'ref' picks a site entry: publications and projects by the start of their title, teaching by the course name in 'experience'.",
-    "phone": "+886 908 150 516",
+    "_comment": "CV-only data, read by cv/build_cv.py and ignored by the site. 'ref' picks a site entry: publications and projects by the start of their title, teaching by the course name in 'experience'. Private fields (phone) live in cv/private.json, which is not committed.",
     "web": "https://sytwu.github.io/",
     "headline": "M.S. student in CS at <a href=\"https://www.nycu.edu.tw/\">NYCU</a>",
-    "about": "I am an M.S. student in Computer Science at NYCU, advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I work on image generation and physically based 3D reconstruction. My latest work, VITRO, extracts objects sealed in refractive containers with Gaussian ray tracing.",
+    "about": "Advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>, I work on image generation and physically based 3D reconstruction. My latest work, VITRO, extracts objects sealed in refractive containers.",
     "skills": [
-      "C/C++",
-      "Python",
-      "SQL",
-      "Arduino",
-      "Godot",
-      "LabVIEW",
-      "HTML, CSS",
-      "JavaScript",
-      "PHP"
+      {
+        "label": "Languages",
+        "items": "Python, C/C++, JavaScript, SQL"
+      },
+      {
+        "label": "Tools",
+        "items": "PyTorch, Diffusers, Blender, Git, LaTeX"
+      }
     ],
     "education": [
       {
-        "dates": "2026/09 ~ Current",
+        "dates": "2026/09 – Present",
         "school": "National Yang Ming Chiao Tung University",
         "degree": "M.S. in CS",
         "gpa": "",
         "ranking": ""
       },
       {
-        "dates": "2022/09 ~ 2026/06",
+        "dates": "2022/09 – 2026/06",
         "school": "National Yang Ming Chiao Tung University",
         "degree": "B.S. in CS",
         "gpa": "4.24/4.30",
@@ -497,58 +495,48 @@
     ],
     "experience": [
       {
-        "dates": "2026/09 ~ Current",
+        "dates": "2026/09 – Present",
         "ref": "Image and Video Generation",
-        "desc": "I am in charge of Lab 3 on score distillation (SDS, VSD, SDI)."
+        "desc": "I run Lab 3 on score distillation (SDS, VSD, SDI)."
       },
       {
-        "dates": "2025/07 ~ 2025/08",
+        "dates": "2025/07 – 2025/08",
         "role": "Summer Intern",
-        "where": "at Chunghwa Telecom Laboratories",
-        "desc": "I researched local image editing techniques, focusing on rare scenes such as car accidents. I also built a semi-automated labeling workflow with the Gemini API for video localization and collected datasets on elderly behavior."
+        "desc": "I researched local image editing for rare scenes such as car accidents, built a semi-automated labeling workflow with the Gemini API for video localization, and collected datasets on elderly behavior.",
+        "org": "Chunghwa Telecom Laboratories"
       },
       {
-        "dates": "2025/02 ~ 2025/06",
+        "dates": "2025/02 – 2025/06",
         "ref": "Intro. to Artificial Intelligence",
         "desc": "I developed the homework assignment on generative AI, basing its design on the classic DDPM and DDIM papers and the recent Visual Anagrams paper."
       },
       {
-        "dates": "2024/02 ~ Current",
+        "dates": "2024/02 – Present",
         "role": "Member",
-        "where": "of CPLab at NYCU",
-        "desc": "I completed the lab's computer vision training (CS194-26), presented at paper-sharing meetings, and contributed to group projects such as YearGuessr and VITRO."
+        "desc": "I completed the lab's computer vision training (CS194‑26), presented at paper-sharing meetings, and contributed to YearGuessr and VITRO.",
+        "org": "CPLab, NYCU"
       }
     ],
     "awards": [
       {
-        "date": "2026/04",
-        "title": "Academic Achievement Award",
-        "detail": "for Fall 2025 (Top 5%)"
+        "title": "Academic Achievement Award (Top 5%)",
+        "detail": "",
+        "date": "Fall 2025, Spring 2025, Spring 2024"
       },
       {
-        "date": "2025/10",
-        "title": "Academic Achievement Award",
-        "detail": "for Spring 2025 (Top 5%)"
-      },
-      {
-        "date": "2025/07",
         "title": "Honorable Mention",
-        "detail": "at NYCU CS Capstone Competition"
+        "detail": "NYCU CS Capstone Competition",
+        "date": "2025/07"
       },
       {
-        "date": "2024/10",
-        "title": "Academic Achievement Award",
-        "detail": "for Spring 2024 (Top 5%)"
+        "title": "Course Award (Top 5%)",
+        "detail": "Computer Organization",
+        "date": "2024/09"
       },
       {
-        "date": "2024/09",
-        "title": "Course Award",
-        "detail": "in Computer Organization (Top 5%)"
-      },
-      {
-        "date": "2024/06",
         "title": "Best Presentation",
-        "detail": "at NYCU 2024 AI Workshop"
+        "detail": "NYCU 2024 AI Workshop",
+        "date": "2024/06"
       }
     ],
     "publications": [
@@ -560,7 +548,7 @@
           "Dataset",
           "Project Page"
         ],
-        "desc": "VITRO reconstructs an object sealed in a refractive container, such as a specimen jar or a resin block, from photos taken through it. It returns the object alone as 3D Gaussians that render at 394 FPS.",
+        "desc": "VITRO reconstructs an object sealed in a refractive container, such as a specimen jar or a resin block, from photos taken through it. It returns the object alone as 3D Gaussians that render in real time at 394 FPS.",
         "role": "As first author, I designed and implemented the method, captured the real-world data, and ran the experiments."
       },
       {
@@ -572,7 +560,7 @@
           "Dataset",
           "Project Page"
         ],
-        "desc": "YearGuessr introduces a global, multi-century dataset of building ages. We propose YearCLIP, benchmark it against more than 30 other models, and reveal the popularity bias of VLMs on this task.",
+        "desc": "YearGuessr introduces a global, multi-century dataset of building ages. We propose YearCLIP, benchmark it against more than 30 other models, and reveal the popularity bias of vision-language models on this task.",
         "role": "I collected the dataset, analyzed the data, proposed YearCLIP, and identified the popularity bias."
       }
     ],
@@ -580,50 +568,30 @@
       {
         "ref": "Illusion in Latent",
         "name": "Illusion in Latent",
-        "dates": "2026/06 ~ 2026/07",
+        "dates": "2026/06 – 2026/07",
         "team": "Solo",
-        "tags": "Diffusion",
-        "desc": "Using latent-space and decode-encode transformations, I adapted illusion generation to latent diffusion models, raising the CLIP score of hybrid effects by 4% and cutting peak VRAM to 14.2%."
-      },
-      {
-        "ref": "LLM Routing",
-        "name": "LLM Routing Optimization",
-        "dates": "2026/05 ~ 2026/06",
-        "team": "Collab",
-        "tags": "LLM",
-        "desc": "To balance cost and performance, we route each query to an LLM with KNN and low-rank models. I implemented the Qwen feature extraction and the low-rank prediction."
+        "desc": "Using latent-space and decode-encode transformations, I adapted visual anagrams and factorized diffusion to latent diffusion models, raising the CLIP score of hybrid effects by 4% and cutting peak VRAM to 14.2%."
       },
       {
         "ref": "Analysis of TRELLIS",
         "name": "Analysis of TRELLIS",
-        "dates": "2026/05 ~ 2026/06",
+        "dates": "2026/05 – 2026/06",
         "team": "Collab",
-        "tags": "CV",
         "desc": "We analyzed the limitations of TRELLIS and extended its downstream capabilities. I developed the SLAT-based pipelines for both asset restyling and region editing."
       },
       {
         "ref": "Enhancing BrickGPT",
         "name": "Enhanced BrickGPT",
-        "dates": "2026/04 ~ 2026/06",
+        "dates": "2026/04 – 2026/06",
         "team": "Collab",
-        "tags": "CV, LLM, GRPO RL",
         "desc": "We improved the controllability and physical stability of BrickGPT. I developed the text-encoded visual token conditioning and the GRPO RL pipeline, improving mean IoU by 0.081 and stability by 73.8%."
       },
       {
         "ref": "SketchLM",
         "name": "SketchLM",
-        "dates": "2026/04 ~ 2026/06",
+        "dates": "2026/04 – 2026/06",
         "team": "Collab",
-        "tags": "CV, LLM",
         "desc": "We developed an autoregressive model for text-driven vector sketch generation. I designed the pipeline architecture and handled both the model fine-tuning and the Gradio web UI."
-      },
-      {
-        "ref": "Enhancing Extreme Super-Resolution",
-        "name": "Enhanced Chain-of-Zoom",
-        "dates": "2026/04 ~ 2026/06",
-        "team": "Collab",
-        "tags": "CV, LLM, GRPO RL",
-        "desc": "To counter semantic drift and prompt convergence, we enhanced Chain-of-Zoom with GRPO. I ran reward ablations to optimize image quality and text alignment."
       }
     ]
   }

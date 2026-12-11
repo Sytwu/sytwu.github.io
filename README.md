@@ -92,13 +92,17 @@ Newest first.
 
 ## CV
 
-assets/CV.pdf is generated from the same data.json. The CV-only content (phone, about text, skills,
+assets/CV.pdf is generated from the same data.json. The CV-only content (about text, skills,
 education, awards, per-project dates and team) lives under the "cv" key, which the site ignores.
 Publications, projects and teaching entries are picked from the site data by title or course name.
 
 ```bash
-python3 cv/build_cv.py   # writes cv/cv.html and assets/CV.pdf, checks it is one page
+python3 cv/build_cv.py             # public: cv/cv.html and assets/CV.pdf, no phone number
+python3 cv/build_cv.py --private   # adds cv/private.json (phone): cv/private/CV_private.pdf
 ```
+
+Both check that the PDF is exactly one page. cv/private.json and cv/private/ are gitignored, so the
+phone number never enters the repo. cv/private.json is just `{"phone": "..."}`.
 
 It uses only the Python standard library and a headless Chromium, taken from $CHROME or else
 `chromium` / `google-chrome` on PATH.
