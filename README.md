@@ -100,7 +100,7 @@ The cards look like project cards, without the tinted background. Empty fields r
 | name | "Image and Video Generation" | Course, venue or journal |
 | org | "NYCU" | Institution, shown as "NYCU, Fall 2026" under the title. Optional |
 | term | "Fall 2026" | Semester or year, e.g. "Spring 2025" or "2027" |
-| instructor | "Yu-Lun Liu" | Shown as "Instructor: ...", linked through authorLinks. Optional |
+| instructor | "Yu-Lun Liu" | Shown after the title as "(Instructor: ...)", linked through authorLinks. Optional |
 | url | "https://..." | Links the card title. Optional |
 | image | "assets/teaching/IVG-Fall2026-Lab3-thumb.jpg" | Thumbnail, 150px wide like card images. A missing image renders a grey box |
 | description | "I ran Lab 3 on ..." | One line on what you did, inline HTML allowed |

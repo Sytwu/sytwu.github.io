@@ -191,10 +191,10 @@
           .filter((e) => (e.type || "") === t)
           .forEach((e) => {
             const what = [e.code, e.name].filter(Boolean).map(text).join(" ");
-            const title = e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what;
+            let title = e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what;
+            if (e.instructor) title += ' <span class="title-note">(Instructor: ' + formatAuthors(e.instructor, data) + ")</span>";
             const where = [e.org, e.term].filter(Boolean).map(text).join(", ");
-            const who = e.instructor ? '<div class="card-authors">Instructor: ' + formatAuthors(e.instructor, data) + "</div>" : "";
-            parts.push(card({ title: title, image: e.image, description: e.description, links: e.links }, where, data, who));
+            parts.push(card({ title: title, image: e.image, description: e.description, links: e.links }, where, data));
           });
         parts.push("</div>");
       });
@@ -231,9 +231,8 @@
     document.querySelectorAll("video[data-src]").forEach((v) => io.observe(v));
   }
 
-  // A publication/project/experience card. `subline` is the italic line (venue or role),
-  // `extra` is optional HTML placed after it (the instructor line on experience cards).
-  function card(p, subline, data, extra) {
+  // A publication/project/experience card. `subline` is the italic line (venue or role).
+  function card(p, subline, data) {
     const out = [];
     const cats = Array.isArray(p.categories) ? ' data-categories="' + attr(p.categories.join("|")) + '"' : "";
     out.push('<div class="card' + (p.highlight ? " card-highlight" : "") + '"' + cats + ">");
@@ -257,7 +256,6 @@
     out.push('<div class="card-title">' + html(p.title || "") + "</div>");
     if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
-    if (extra) out.push(extra);
     if (p.description) out.push('<div class="card-desc">' + html(p.description) + "</div>");
     out.push(linkButtons(p.links, "card-links"));
     out.push("</div></div>");
