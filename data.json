@@ -456,7 +456,7 @@
       "instructor": "Yu-Lun Liu",
       "url": "",
       "image": "assets/teaching/IVG-Fall2026-Lab3-thumb.jpg",
-      "description": "Lab 3, Distillation: students optimize an image with a frozen diffusion model via SDS, VSD and SDI.",
+      "description": "I am in charge of Lab 3 on score distillation, which covers SDS from DreamFusion and VSD from ProlificDreamer as well as the more recent SDI.",
       "links": [
         {
           "label": "Slides",
@@ -477,7 +477,7 @@
       "instructor": "Yi-Ting Chen",
       "url": "",
       "image": "assets/teaching/Intro2AI-Spring2025-HW5-thumb.jpg",
-      "description": "I designed HW5, Generative AI: students train a diffusion model from scratch to generate anime faces, then use a pretrained one to create optical illusions without training.",
+      "description": "I designed the homework assignment on generative AI and based it on the classic DDPM and DDIM papers as well as the recent Visual Anagrams paper.",
       "links": [
         {
           "label": "Slides",
@@ -525,7 +525,7 @@
       {
         "dates": "2026/09 – Present",
         "ref": "Image and Video Generation",
-        "desc": "I run Lab 3 on score distillation (SDS, VSD, SDI)."
+        "desc": "I am in charge of Lab 3 on score distillation, which covers SDS from DreamFusion and VSD from ProlificDreamer as well as the more recent SDI."
       },
       {
         "dates": "2025/07 – 2025/08",
@@ -536,7 +536,7 @@
       {
         "dates": "2025/02 – 2025/06",
         "ref": "Introduction to Artificial Intelligence",
-        "desc": "I developed the homework assignment on generative AI, basing its design on the classic DDPM and DDIM papers and the recent Visual Anagrams paper."
+        "desc": "I designed the homework assignment on generative AI and based it on the classic DDPM and DDIM papers as well as the recent Visual Anagrams paper."
       },
       {
         "dates": "2024/02 – Present",
