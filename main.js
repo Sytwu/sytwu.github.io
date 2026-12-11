@@ -174,24 +174,17 @@
       });
       types.forEach((t) => {
         if (t) parts.push('<h3 class="exp-type">' + text(t) + "</h3>");
-        parts.push('<ul class="exp">');
+        parts.push('<div class="cards">');
         data.experience
           .filter((e) => (e.type || "") === t)
           .forEach((e) => {
             const what = [e.code, e.name].filter(Boolean).map(text).join(" ");
-            const line = [
-              e.role ? "<b>" + text(e.role) + "</b>" : "",
-              e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what,
-              e.org ? text(e.org) : "",
-            ].filter(Boolean).join(", ");
-            parts.push(
-              '<li><span class="exp-term">' + text(e.term || "") + '</span><span class="exp-text">' + line +
-                (e.instructor ? ' <span class="exp-note">(Instructor: ' + formatAuthors(e.instructor, data) + ")</span>" : "") +
-                linkButtons(e.links, "card-links exp-links") +
-                "</span></li>"
-            );
+            const title = e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what;
+            const where = [e.org, e.term].filter(Boolean).map(text).join(", ");
+            const who = e.instructor ? '<div class="card-authors">Instructor: ' + formatAuthors(e.instructor, data) + "</div>" : "";
+            parts.push(card({ title: title, image: e.image, description: e.description, links: e.links }, where, data, who));
           });
-        parts.push("</ul>");
+        parts.push("</div>");
       });
       parts.push("</section>");
     }
@@ -225,8 +218,9 @@
     document.querySelectorAll("video[data-src]").forEach((v) => io.observe(v));
   }
 
-  // A publication/project card. `subline` is the italic line (venue or role).
-  function card(p, subline, data) {
+  // A publication/project/experience card. `subline` is the italic line (venue or role),
+  // `extra` is optional HTML placed after it (the instructor line on experience cards).
+  function card(p, subline, data, extra) {
     const out = [];
     out.push('<div class="card' + (p.highlight ? " card-highlight" : "") + '">');
     out.push('<div class="card-thumb">');
@@ -249,13 +243,14 @@
     out.push('<div class="card-title">' + html(p.title || "") + "</div>");
     if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
+    if (extra) out.push(extra);
     if (p.description) out.push('<div class="card-desc">' + html(p.description) + "</div>");
     out.push(linkButtons(p.links, "card-links"));
     out.push("</div></div>");
     return out.join("");
   }
 
-  // Row of link buttons (cards and experience entries). Empty when there are no usable links.
+  // Row of link buttons under a card. Empty when there are no usable links.
   function linkButtons(links, cls) {
     const usable = Array.isArray(links) ? links.filter((l) => l && l.url && l.label) : [];
     if (!usable.length) return "";

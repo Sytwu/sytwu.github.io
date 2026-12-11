@@ -92,13 +92,6 @@
       "url": "https://yulunalexliu.github.io/"
     },
     {
-      "name": "HCIS Lab",
-      "role": "Intro2AI Course TA",
-      "dates": "2025",
-      "logo": "assets/logos/HCIS-Lab.svg",
-      "url": "https://sites.google.com/site/yitingchen0524/hcis-lab"
-    },
-    {
       "name": "CTLab",
       "role": "Summer AI Intern",
       "dates": "2025",
@@ -419,17 +412,18 @@
     }
   ],
   "otherProjects": [],
-  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. Instructor names listed in authorLinks become links. Add buttons with 'links', e.g. [{\"label\": \"slides\", \"url\": \"...\"}].",
+  "_comment_experience": "Experience: one card per item, grouped on the page by 'type' (Teaching Assistant, Reviewing, ...) in order of first appearance. The card shows code + name as the title, 'org, term' below it, then the instructor, description and link buttons. Empty fields render nothing, and a missing image shows a grey box. Instructor names listed in authorLinks become links.",
   "experience": [
     {
-      "type": "Teaching",
-      "role": "Teaching Assistant",
+      "type": "Teaching Assistant",
       "code": "CSIC30191",
       "name": "Image and Video Generation",
       "org": "NYCU",
       "term": "Fall 2026",
       "instructor": "Yu-Lun Liu",
       "url": "",
+      "image": "assets/teaching/IVG-Fall2026-Lab3-thumb.jpg",
+      "description": "I ran Lab 3 on score distillation, where students implement SDS, VSD and SDI.",
       "links": [
         {
           "label": "Slides",
@@ -442,14 +436,15 @@
       ]
     },
     {
-      "type": "Teaching",
-      "role": "Teaching Assistant",
+      "type": "Teaching Assistant",
       "code": "CSCS20007",
-      "name": "Intro. to Artificial Intelligence",
+      "name": "Introduction to Artificial Intelligence",
       "org": "NYCU",
       "term": "Spring 2025",
       "instructor": "Yi-Ting Chen",
       "url": "",
+      "image": "assets/teaching/Intro2AI-Spring2025-HW5-thumb.jpg",
+      "description": "I designed HW5, in which students train a diffusion model from scratch to generate anime faces and adapt a pretrained text-to-image model to create optical illusions.",
       "links": [
         {
           "label": "Slides",
@@ -507,7 +502,7 @@
       },
       {
         "dates": "2025/02 – 2025/06",
-        "ref": "Intro. to Artificial Intelligence",
+        "ref": "Introduction to Artificial Intelligence",
         "desc": "I developed the homework assignment on generative AI, basing its design on the classic DDPM and DDIM papers and the recent Visual Anagrams paper."
       },
       {

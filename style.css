@@ -3,7 +3,9 @@
 :root {
   --text: #1a1a1a;
   --muted: #666;
-  --link: #1155cc;
+  --link: #6941c6;      /* violet: 6.6:1 on white, 5.8:1 on --tint */
+  --tint: #f3eefb;      /* highlighted cards */
+  --tint-hover: #ece6f8; /* link-button hover */
   --rule: #e5e5e5;
   --maxw: 960px;
   --nav-h: 52px;
@@ -153,7 +155,7 @@ h2 {
   font-size: 14px;
   font-style: italic;
 }
-.bio p { margin: 0 0 14px; }
+.bio p { margin: 0 0 14px; text-wrap: pretty; }
 
 /* ---- Affiliations (logo + name + role + dates) ---- */
 .affiliations {
@@ -231,8 +233,8 @@ h2 {
 .news-filter:hover { color: var(--text); border-color: #ccc; }
 .news-filter.is-active {
   color: #fff;
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--link);
+  border-color: var(--link);
 }
 ul.news {
   list-style: none;
@@ -270,31 +272,13 @@ ul.news li:last-child { margin-bottom: 0; }
 }
 .news-text { flex: 1 1 auto; }
 
-/* ---- Experience ---- */
+/* ---- Experience (cards grouped under a heading per type) ---- */
 .exp-type {
   font-size: 16px;
-  margin: 0 0 8px;
+  margin: 0 0 4px;
 }
-ul.exp {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0;
-}
-ul.exp:last-child { margin-bottom: 0; }
-ul.exp li {
-  display: flex;
-  gap: 14px;
-  margin-bottom: 6px;
-}
-.exp-term {
-  flex: 0 0 110px;
-  color: var(--muted);
-  font-size: 15px;
-  padding-top: 1px;
-}
-.exp-text { flex: 1 1 auto; }
-.exp-note { color: var(--muted); white-space: nowrap; }
-.exp-links { margin: 6px 0 4px; }
+.exp-type ~ .cards { margin-bottom: 20px; }
+.exp-type ~ .cards:last-child { margin-bottom: 0; }
 
 /* ---- Cards (publications & projects) ---- */
 .card {
@@ -306,7 +290,7 @@ ul.exp li {
   align-items: flex-start;
 }
 .card:last-child { margin-bottom: 0; }
-.card-highlight { background: rgba(255, 255, 208, 0.5); }
+.card-highlight { background: var(--tint); }
 .card-thumb {
   flex: 0 0 150px;
   width: 150px;
@@ -325,10 +309,10 @@ ul.exp li {
   border-radius: 6px;
 }
 .card-info { flex: 1 1 auto; min-width: 0; }
-.card-title { font-weight: 700; margin-bottom: 2px; }
+.card-title { font-weight: 700; margin-bottom: 2px; text-wrap: balance; }
 .card-authors { font-size: 16px; }
 .card-venue { color: var(--muted); font-style: italic; font-size: 16px; }
-.card-desc { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.card-desc { color: var(--muted); font-size: 15px; margin-top: 4px; text-wrap: pretty; }
 .card-links {
   margin-top: 10px;
   font-size: 14px;
@@ -349,7 +333,7 @@ ul.exp li {
   text-transform: capitalize;
   transition: background 0.15s, color 0.15s;
 }
-.card-links a:hover { background: #e2e2e2; color: var(--link); text-decoration: none; }
+.card-links a:hover { background: var(--tint-hover); color: var(--link); text-decoration: none; }
 .card-links .icon { width: 1.05em; height: 1.05em; }
 /* Custom image icons keep their own colors; give them a touch more room. */
 .card-links a img.icon { width: 1.15em; height: 1.15em; }
@@ -378,6 +362,7 @@ footer {
   font-size: 13px;
   text-align: center;
   line-height: 1.4;
+  text-wrap: balance;
 }
 
 /* ---- Responsive ---- */
@@ -389,11 +374,10 @@ footer {
   .intro { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
   .avatar { width: 140px; height: 140px; }
   .links { text-align: center; }
-  .affiliations { justify-content: center; gap: 20px; }
+  .affiliations { justify-content: center; gap: 20px 0; }
+  .affil { width: 114px; }  /* three logos fit one 342px row */
   ul.news li { flex-direction: column; gap: 0; }
   .news-date { flex-basis: auto; }
-  ul.exp li { flex-direction: column; gap: 0; }
-  .exp-term { flex-basis: auto; }
   .card { flex-direction: column; }
   .card-thumb { width: 100%; flex-basis: auto; }
 }

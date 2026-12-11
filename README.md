@@ -59,26 +59,28 @@ Three lists of cards, same shape, newest first.
 | description | "A 55,546-image benchmark ..." | Body text, inline HTML allowed |
 | image | "assets/publications/BeyondMemo.jpg" | Thumbnail. Displayed at 150px wide, so a 320px source is plenty |
 | video | "assets/projects/Illusion-Latent.mp4" | Thumbnail clip, autoplays muted on scroll. Wins over image when both are set |
-| highlight | true | Gives the card a tinted background |
+| highlight | true | Gives the card a light purple background |
 | links[] | [{"label": "code", "url": "https://..."}] | Row of buttons. Each needs label and url, plus an optional icon to override the icons map |
 
 A missing image or video renders a grey box.
 
 ## experience
 
-One list, grouped on the page under a heading per type, in order of first appearance. Empty fields render nothing.
+One list of cards, grouped on the page under a heading per type, in order of first appearance.
+The cards look like project cards, without the tinted background. Empty fields render nothing.
 
 | Key | Example | What it is |
 | --- | --- | --- |
-| type | "Teaching" | Group heading, e.g. Teaching or Reviewing |
-| role | "Teaching Assistant" | Shown in bold |
-| code | "CSIC30191" | Course code, written before the name. Optional |
+| type | "Teaching Assistant" | Group heading, e.g. Teaching Assistant or Reviewing |
+| code | "CSIC30191" | Course code, written before the name in the card title. Optional |
 | name | "Image and Video Generation" | Course, venue or journal |
-| org | "NYCU" | Institution. Optional |
-| term | "Fall 2026" | Left column, e.g. "Spring 2025" or "2027" |
-| instructor | "Prof. ..." | Shown as "(Instructor: ...)". Optional |
-| url | "https://..." | Links the code and name. Optional |
-| links[] | [{"label": "slides", "url": "https://..."}] | Buttons under the entry, same as card links. Optional |
+| org | "NYCU" | Institution, shown as "NYCU, Fall 2026" under the title. Optional |
+| term | "Fall 2026" | Semester or year, e.g. "Spring 2025" or "2027" |
+| instructor | "Yu-Lun Liu" | Shown as "Instructor: ...", linked through authorLinks. Optional |
+| url | "https://..." | Links the card title. Optional |
+| image | "assets/teaching/IVG-Fall2026-Lab3-thumb.jpg" | Thumbnail, 150px wide like card images. A missing image renders a grey box |
+| description | "I ran Lab 3 on ..." | One line on what you did, inline HTML allowed |
+| links[] | [{"label": "slides", "url": "https://..."}] | Row of buttons, same as card links. Optional |
 
 Newest first.
 
