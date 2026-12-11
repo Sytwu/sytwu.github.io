@@ -3,6 +3,12 @@
   "title": "M.S. Student, National Yang Ming Chiao Tung University",
   "photo": "assets/profile.jpg",
   "email": "rain.sytwu@gmail.com",
+  "site": {
+    "title": "Li-Zhong Szu-Tu | 司徒立中",
+    "description": "Personal website of Li-Zhong Szu-Tu, an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU).",
+    "favicon": "assets/favicons/sad_tako.ico",
+    "footer": "Last updated {date}. Design stolen from <a href=\"https://jonbarron.info/\" target=\"_blank\" rel=\"noopener\">Jon Barron</a> and <a href=\"https://linjohnss.github.io/\" target=\"_blank\" rel=\"noopener\">John Lin</a>'s personal websites.<br>Feel free to steal it back if it's useful to you.&nbsp;XD"
+  },
   "_comment_authors": "Set 'me' to your own name — it is automatically bolded wherever it appears in any authors list. In 'authorLinks', map an author's exact name to their homepage and it becomes a link automatically. Both work without writing any HTML.",
   "_comment_icons": "The 'icons' map below controls which icon each link label uses — edit it here, no need to touch main.js. Each value can be (1) the name of a built-in glyph: pdf, paper, report, slides, code, brackets, github, website, project page, video, poster, demo, weights, download, database, chart, email, cv, scholar, linkedin, twitter, x, youtube, threads; (2) your own image path/URL, e.g. 'assets/logos/foo.svg'; or (3) raw SVG path data. To override a single link only, add an 'icon' field to that link (same three forms) — it wins over this map. A label with no entry here and no matching built-in glyph shows no icon.",
   "icons": {
@@ -244,9 +250,17 @@
       ]
     }
   ],
+  "projectCategories": [
+    "Image Generation",
+    "3D",
+    "LLM"
+  ],
   "projects": [
     {
       "title": "Illusion in Latent Diffusion: Visual Anagrams & Factorized Diffusion on Stable Diffusion",
+      "categories": [
+        "Image Generation"
+      ],
       "role": "Data Mining and Deep Learning, 2026",
       "image": "",
       "video": "assets/projects/Illusion-Latent.mp4",
@@ -273,6 +287,9 @@
     },
     {
       "title": "LLM Routing via KNN and Low-Rank Prediction",
+      "categories": [
+        "LLM"
+      ],
       "role": "Intro. to Natural Language Processing, 2026",
       "image": "assets/projects/LLM-Routing.jpg",
       "video": "",
@@ -291,6 +308,9 @@
     },
     {
       "title": "Analysis of TRELLIS for Image-to-3D Generation and SLAT-Based Downstream Editing",
+      "categories": [
+        "3D"
+      ],
       "role": "Computer Vision, 2026",
       "image": "",
       "video": "assets/projects/SLAT-Studio.mp4",
@@ -318,6 +338,9 @@
     },
     {
       "title": "Enhancing BrickGPT with Visual Conditioning and GRPO-Based RL Post-Training",
+      "categories": [
+        "3D"
+      ],
       "role": "Deep Learning Lab, 2026",
       "image": "",
       "video": "assets/projects/Enhance-BrickGPT.mp4",
@@ -341,6 +364,9 @@
     },
     {
       "title": "SketchLM: An Autoregressive Model for Vector Sketch Generation",
+      "categories": [
+        "LLM"
+      ],
       "role": "Image Manipulation Techniques and Visual Effects, 2026",
       "image": "",
       "video": "assets/projects/SketchLM.mp4",
@@ -372,6 +398,9 @@
     },
     {
       "title": "Enhancing Extreme Super-Resolution via Scale Autoregression and Preference Alignment",
+      "categories": [
+        "Image Generation"
+      ],
       "role": "Reinforcement Learning, 2026",
       "image": "assets/projects/Enhance-CoZ.jpg",
       "video": "",
@@ -394,6 +423,9 @@
     },
     {
       "title": "Custom ChatGPT",
+      "categories": [
+        "LLM"
+      ],
       "role": "Intro. to Generative AI, 2026",
       "image": "assets/projects/Custom-ChatGPT.jpg",
       "video": "",
@@ -412,6 +444,7 @@
     }
   ],
   "otherProjects": [],
+  "otherProjectsNote": "🚧 Under construction — more coming soon! 🚧",
   "_comment_experience": "Experience: one card per item, grouped on the page by 'type' (Teaching Assistant, Reviewing, ...) in order of first appearance. The card shows code + name as the title, 'org, term' below it, then the instructor, description and link buttons. Empty fields render nothing, and a missing image shows a grey box. Instructor names listed in authorLinks become links.",
   "experience": [
     {

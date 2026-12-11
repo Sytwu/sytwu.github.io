@@ -17,8 +17,15 @@
     });
 
   function render(data) {
-    if (data.name) document.title = data.name;
-    document.getElementById("year").textContent = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    // Tab title, description, favicon and footer come from data.json's "site".
+    const site = data.site || {};
+    document.title = site.title || data.name || document.title;
+    if (site.description) document.head.insertAdjacentHTML("beforeend", '<meta name="description" content="' + attr(site.description) + '" />');
+    if (site.favicon) document.head.insertAdjacentHTML("beforeend", '<link rel="icon" href="' + attr(site.favicon) + '" />');
+    if (site.footer) {
+      const date = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      document.querySelector("footer").innerHTML = "<p>" + html(site.footer).replace("{date}", date) + "</p>";
+    }
 
     // Let data.json's "icons" map override / extend the built-in icon library.
     ICONS = mergeIcons(ICON_PATHS, data.icons);
@@ -152,16 +159,16 @@
       parts.push("</ul></section>");
     }
 
-    // ---- Publications ----
+    // ---- Publications and Projects, with category tabs when data.json lists categories ----
     if (Array.isArray(data.publications) && data.publications.length) {
-      parts.push('<section id="publications"><h2>Publications</h2><div class="cards">');
+      parts.push('<section id="publications"><h2>Publications</h2>' + categoryTabs("publications", data.publicationCategories));
+      parts.push('<div class="cards" id="publications-cards">');
       data.publications.forEach((p) => parts.push(card(p, p.venue, data)));
       parts.push("</div></section>");
     }
-
-    // ---- Projects ----
     if (Array.isArray(data.projects) && data.projects.length) {
-      parts.push('<section id="projects"><h2>Projects</h2><div class="cards">');
+      parts.push('<section id="projects"><h2>Projects</h2>' + categoryTabs("projects", data.projectCategories));
+      parts.push('<div class="cards" id="projects-cards">');
       data.projects.forEach((p) => parts.push(card(p, p.role, data)));
       parts.push("</div></section>");
     }
@@ -192,13 +199,14 @@
 
     // ---- Other Projects ----
     if (Array.isArray(data.otherProjects) && data.otherProjects.length) {
-      parts.push('<section id="other-projects"><h2>Other Projects</h2><p class="section-note">🚧 Under construction — more coming soon! 🚧</p><div class="cards">');
+      parts.push('<section id="other-projects"><h2>Other Projects</h2>' + (data.otherProjectsNote ? '<p class="section-note">' + html(data.otherProjectsNote) + "</p>" : "") + '<div class="cards">');
       data.otherProjects.forEach((p) => parts.push(card(p, p.role, data)));
       parts.push("</div></section>");
     }
 
     app.innerHTML = parts.join("");
     setupNewsFilters();
+    setupTabs();
     setupLazyVideos();
   }
 
@@ -223,7 +231,8 @@
   // `extra` is optional HTML placed after it (the instructor line on experience cards).
   function card(p, subline, data, extra) {
     const out = [];
-    out.push('<div class="card' + (p.highlight ? " card-highlight" : "") + '">');
+    const cats = Array.isArray(p.categories) ? ' data-categories="' + attr(p.categories.join("|")) + '"' : "";
+    out.push('<div class="card' + (p.highlight ? " card-highlight" : "") + '"' + cats + ">");
     out.push('<div class="card-thumb">');
     if (p.video) {
       out.push(
@@ -449,6 +458,55 @@
     const m = str.match(/^(.*?)\s*(\d{4})\s*(.*)$/);
     if (!m) return { month: str, year: "" };
     return { month: (m[1] + " " + m[3]).trim(), year: m[2] };
+  }
+
+  // Category tabs above a card list: "All" plus the categories in `order`.
+  // Nothing is shown when data.json gives no order list for that section.
+  function categoryTabs(id, order) {
+    if (!Array.isArray(order) || !order.length) return "";
+    return (
+      '<div class="tabs" role="tablist" aria-label="Filter ' + id + ' by category">' +
+      ["All"].concat(order)
+        .map((c, i) =>
+          '<button type="button" role="tab" class="tab" aria-controls="' + id + '-cards" aria-selected="' + (i === 0) +
+          '" tabindex="' + (i ? -1 : 0) + '" data-filter="' + (i ? attr(c) : "") + '">' + text(c) + "</button>"
+        )
+        .join("") +
+      "</div>"
+    );
+  }
+
+  // Tabs show the cards whose categories include the chosen one. Arrow keys move
+  // between tabs, as in the ARIA tabs pattern.
+  function setupTabs() {
+    app.querySelectorAll(".tabs").forEach((list) => {
+      const tabs = Array.prototype.slice.call(list.children);
+      const cards = Array.prototype.slice.call(list.nextElementSibling.children);
+      list.nextElementSibling.setAttribute("role", "tabpanel");
+      const select = (tab) => {
+        const f = tab.getAttribute("data-filter");
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", String(t === tab));
+          t.tabIndex = t === tab ? 0 : -1;
+        });
+        cards.forEach((c) => {
+          c.style.display = !f || (c.getAttribute("data-categories") || "").split("|").indexOf(f) !== -1 ? "" : "none";
+        });
+      };
+      list.addEventListener("click", (e) => {
+        const t = e.target.closest(".tab");
+        if (t) select(t);
+      });
+      list.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        const i = tabs.indexOf(document.activeElement);
+        if (!step || i === -1) return;
+        const t = tabs[(i + step + tabs.length) % tabs.length];
+        t.focus();
+        select(t);
+        e.preventDefault();
+      });
+    });
   }
 
   // Wire up the News category buttons to show/hide items by category.

@@ -4,6 +4,23 @@ Single-page personal site. All content lives in data.json, which is the only fil
 normal updates. index.html is the page skeleton, main.js renders data.json, style.css styles it,
 assets/ holds the photo, logos, thumbnails and CV.
 
+## Make it yours
+
+Copy the repo and edit only these. index.html, main.js and style.css need no changes.
+
+- data.json: every word on the page, plus the tab title, description, favicon and footer under "site"
+- assets/: photo, logos, thumbnails, favicons and CV.pdf
+- cv/private.json: private CV fields such as your phone number. It is gitignored and optional
+
+## site
+
+| Key | Example | What it is |
+| --- | --- | --- |
+| title | "Li-Zhong Szu-Tu \| 司徒立中" | Browser tab title. Falls back to name |
+| description | "Personal website of ..." | Search-result description |
+| favicon | "assets/favicons/sad_tako.ico" | Tab icon |
+| footer | "Last updated {date}. Design stolen from ..." | Footer text, inline HTML allowed. {date} becomes the current month and year |
+
 ## Header
 
 | Key | Example | What it is |
@@ -60,9 +77,14 @@ Three lists of cards, same shape, newest first.
 | image | "assets/publications/BeyondMemo.jpg" | Thumbnail. Displayed at 150px wide, so a 320px source is plenty |
 | video | "assets/projects/Illusion-Latent.mp4" | Thumbnail clip, autoplays muted on scroll. Wins over image when both are set |
 | highlight | true | Gives the card a light purple background |
+| categories | ["3D"] | Category tabs this card shows under. Needs the section's order list below |
 | links[] | [{"label": "code", "url": "https://..."}] | Row of buttons. Each needs label and url, plus an optional icon to override the icons map |
 
 A missing image or video renders a grey box.
+
+Category tabs appear under a heading when its order list is set: projectCategories (e.g.
+["Image Generation", "3D", "LLM"]) for Projects and publicationCategories for Publications. The
+first tab is always All. otherProjectsNote is an optional line under the Other Projects heading.
 
 ## experience
 
