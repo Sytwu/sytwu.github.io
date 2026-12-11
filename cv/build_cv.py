@@ -46,6 +46,12 @@ h1 { font-size: 33pt; margin: 0; letter-spacing: -0.01em; line-height: 1.1; }
 .dot { width: 4mm; height: 4mm; flex: none; }
 .cols { display: grid; grid-template-columns: 47fr 53fr; margin-top: 3.2mm; }
 .left { padding-right: 4.5mm; border-right: 1.3px solid #444; }
+/* Balance the columns: the left one stretches to the right one's height and spreads the spare room
+   over the gaps between its items and sections (auto margins), so both columns end together. */
+.left { display: flex; flex-direction: column; }
+.left > section { display: contents; }
+.left .item + .item { margin-top: auto; }
+.left section + section h2 { margin-top: auto; padding-top: 3mm; }
 .right { padding-left: 4.5mm; }
 h2 { font-size: 11pt; letter-spacing: 0.16em; margin: 3mm 0 1.3mm; }
 section:first-child h2 { margin-top: 0; }
@@ -56,7 +62,7 @@ h2 span { color: #f0373a; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 2mm; font-size: 10pt; }
 .row > :first-child { text-wrap: balance; }
 .when { white-space: nowrap; color: #444; font-size: 9.2pt; }
-.sub { font-size: 9.6pt; }
+.sub { font-size: 9.6pt; text-wrap: balance; }
 .desc { font-size: 9.3pt; margin-top: 0.3mm; }
 .awards { margin-top: 1mm; padding-top: 0.5mm; border-top: 1.3px solid #444; }
 .awards .row { margin-bottom: 0.4mm; }
@@ -142,7 +148,7 @@ def build(d, html_dir):
     for e in cv["experience"]:
         if e.get("ref"):  # a teaching entry from the site's Experience list
             x = find(d["experience"], e["ref"], "name")
-            role = x["role"]
+            role = x.get("role") or x["type"]  # the group heading, e.g. "Teaching Assistant"
             org = ", ".join(filter(None, [" ".join(filter(None, [x.get("code"), x["name"]])), x.get("org")]))
         else:
             role, org = e["role"], e["org"]
