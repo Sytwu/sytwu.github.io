@@ -440,14 +440,16 @@ footer {
   .news-filters { max-width: 320px; }  /* five chips split 3 + 2 instead of leaving one alone */
   .affiliations { justify-content: center; gap: 20px 0; }
   .affil { width: 114px; }  /* three logos fit one 342px row */
+  .bio p, .card-desc { text-wrap: balance; }  /* no short last line on a narrow screen */
   ul.news li { flex-direction: column; gap: 0; }
   .news-date { flex-basis: auto; }
   .card { flex-direction: column; }
   .card-thumb { width: 100%; flex-basis: auto; }
 }
 
-/* Small phones (375 px): tighten the nav and header links so each stays on one row. */
+/* Small phones (375 px): tighten the nav, header links and logos so each stays on one row. */
 @media (max-width: 380px) {
   .nav-links { gap: 8px; }
   .links { column-gap: 8px; }
+  .affiliations { margin-left: -8px; margin-right: -8px; }  /* 3 x 114px needs 342px */
 }
