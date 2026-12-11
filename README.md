@@ -6,7 +6,9 @@ assets/ holds the photo, logos, thumbnails and CV.
 
 ## Make it yours
 
-Copy the repo and edit only these. index.html, main.js and style.css need no changes.
+Copy the repo and edit only these. main.js and style.css need no changes. In index.html, update the
+static title, description and favicon to match "site" in data.json: link previews in Slack, Line
+or X read them without running JavaScript.
 
 - data.json: every word on the page, plus the tab title, description, favicon and footer under "site"
 - assets/: photo, logos, thumbnails, favicons and CV.pdf

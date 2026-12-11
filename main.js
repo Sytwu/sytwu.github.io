@@ -19,9 +19,13 @@
   function render(data) {
     // Tab title, description, favicon and footer come from data.json's "site".
     const site = data.site || {};
+    function setHead(sel, tag, name, value) {
+      if (!document.head.querySelector(sel)) document.head.insertAdjacentHTML("beforeend", tag);
+      document.head.querySelector(sel).setAttribute(name, value);
+    }
     document.title = site.title || data.name || document.title;
-    if (site.description) document.head.insertAdjacentHTML("beforeend", '<meta name="description" content="' + attr(site.description) + '" />');
-    if (site.favicon) document.head.insertAdjacentHTML("beforeend", '<link rel="icon" href="' + attr(site.favicon) + '" />');
+    if (site.description) setHead('meta[name="description"]', '<meta name="description" />', "content", site.description);
+    if (site.favicon) setHead('link[rel="icon"]', '<link rel="icon" />', "href", site.favicon);
     if (site.footer) {
       const date = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
       document.querySelector("footer").innerHTML = "<p>" + html(site.footer).replace("{date}", date) + "</p>";
