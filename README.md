@@ -9,7 +9,7 @@ assets/ holds the photo, logos, thumbnails and CV.
 | Key | Example | What it is |
 | --- | --- | --- |
 | name | "Li-Zhong Szu-Tu \| 司徒立中" | Your name, shown as the page heading and in the nav bar |
-| title | "MS Student, NYCU" | One-line affiliation under the name |
+| title | "M.S. Student, NYCU" | One-line affiliation under the name |
 | photo | "assets/profile.jpg" | Path to the profile photo |
 | email | "rain.sytwu@gmail.com" | Your address, used for the mailto link |
 | links | [{"label": "Email", "url": "mailto:..."}] | Icon row under the photo. Delete an entry to drop the icon |
@@ -19,7 +19,7 @@ assets/ holds the photo, logos, thumbnails and CV.
 | Key | Example | What it is |
 | --- | --- | --- |
 | label | "About" | Button text |
-| href | "#news" | On-page jump: #about, #news, #publications, #projects, #other-projects |
+| href | "#news" | On-page jump: #about, #news, #publications, #projects, #experience, #other-projects |
 | url | "https://github.com/sytwu" | External link instead of href |
 
 Removing an entry only removes the button. The section itself still renders.
@@ -28,7 +28,7 @@ Removing an entry only removes the button. The section itself still renders.
 
 | Key | Example | What it is |
 | --- | --- | --- |
-| bio | ["I am a M.S. student ...", "My research ..."] | About paragraphs, one string each, inline HTML allowed |
+| bio | ["I am an M.S. student ...", "My research ..."] | About paragraphs, one string each, inline HTML allowed |
 | affiliations[].name | "NYCU" | Institution name shown under the logo |
 | affiliations[].role | "B.S., M.S. Student" | Your role there |
 | affiliations[].dates | "2022 - Present" | Free text |
@@ -64,6 +64,23 @@ Three lists of cards, same shape, newest first.
 
 A missing image or video renders a grey box.
 
+## experience
+
+One list, grouped on the page under a heading per type, in order of first appearance. Empty fields render nothing.
+
+| Key | Example | What it is |
+| --- | --- | --- |
+| type | "Teaching" | Group heading, e.g. Teaching or Reviewing |
+| role | "Teaching Assistant" | Shown in bold |
+| code | "CSIC30191" | Course code, written before the name. Optional |
+| name | "Image and Video Generation" | Course, venue or journal |
+| org | "NYCU" | Institution. Optional |
+| term | "Fall 2026" | Left column, e.g. "Spring 2025" or "2027" |
+| instructor | "Prof. ..." | Shown as "(Instructor: ...)". Optional |
+| url | "https://..." | Links the code and name. Optional |
+
+Newest first.
+
 ## Shared settings
 
 | Key | Example | What it is |
@@ -71,6 +88,19 @@ A missing image or video renders a grey box.
 | me | "Li-Zhong Szu-Tu" | Your name exactly as written in the authors strings, so it gets auto-bolded |
 | authorLinks | {"Yu-Lun Liu": "https://yulunalexliu.github.io/"} | Co-author name to homepage, auto-linked in every authors line |
 | icons | {"paper": "pdf", "code": "github"} | Link label to icon, so you set it once instead of per link. The value is a built-in glyph name (listed at the top of main.js), an image path, or raw SVG path data. Labels match case-insensitively |
+
+## CV
+
+assets/CV.pdf is generated from the same data.json. The CV-only content (phone, about text, skills,
+education, awards, per-project dates and team) lives under the "cv" key, which the site ignores.
+Publications, projects and teaching entries are picked from the site data by title or course name.
+
+```bash
+python3 cv/build_cv.py   # writes cv/cv.html and assets/CV.pdf, checks it is one page
+```
+
+It uses only the Python standard library and a headless Chromium, taken from $CHROME or else
+`chromium` / `google-chrome` on PATH.
 
 ## Preview and deploy
 
