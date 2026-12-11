@@ -73,7 +73,7 @@
   ],
   "bio": [
     "I am an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I also received my B.S. from NYCU, where I was advised by Prof. Liu as well.",
-    "I am currently interested in (artistic) image generation and physically based 3D reconstruction, such as recovering objects seen through refraction."
+    "I am currently interested in (artistic) image generation and physically based 3D reconstruction through refraction."
   ],
   "affiliations": [
     {
@@ -196,7 +196,7 @@
       "image": "",
       "video": "assets/publications/VITRO.mp4",
       "highlight": true,
-      "description": "Reconstructs an object sealed in a transparent container of liquid, such as a museum specimen jar, from photos taken through the glass, and returns the object alone as 3D Gaussians that render in real time (394 FPS).",
+      "description": "Reconstructs an object sealed in a refractive container, such as a specimen jar or a resin block, from photos taken through it, and returns the object alone as 3D Gaussians that render at 394 FPS.",
       "links": [
         {
           "label": "Project Page",
@@ -283,7 +283,7 @@
       "image": "assets/projects/LLM-Routing.jpg",
       "video": "",
       "highlight": false,
-      "description": "Routes each query to the best-fit LLM using a KNN similarity lookup combined with a low-rank prediction model.",
+      "description": "Routes each query to the best-fit LLM by combining a KNN similarity lookup with a low-rank predictor.",
       "links": [
         {
           "label": "code",
@@ -382,7 +382,7 @@
       "image": "assets/projects/Enhance-CoZ.jpg",
       "video": "",
       "highlight": false,
-      "description": "Improves Chain-of-Zoom's extreme (256×) super-resolution with a GRPO-based Semantic Anchor Reward, fixing semantic drift across recursive upscaling.",
+      "description": "Improves Chain-of-Zoom's extreme (256×) super-resolution with a GRPO-based Semantic Anchor Reward, reducing semantic drift across recursive upscaling.",
       "links": [
         {
           "label": "project page",
@@ -404,7 +404,7 @@
       "image": "assets/projects/Custom-ChatGPT.jpg",
       "video": "",
       "highlight": false,
-      "description": "A full-stack ChatGPT-style web app (React + Express) with streaming responses across multiple LLM backends (Groq, NVIDIA NIM).",
+      "description": "A full-stack ChatGPT-style web app (React + Express) that streams responses from multiple LLM backends (Groq and NVIDIA NIM).",
       "links": [
         {
           "label": "code",
@@ -418,7 +418,7 @@
     }
   ],
   "otherProjects": [],
-  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. Instructor names listed in authorLinks become links.",
+  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. Instructor names listed in authorLinks become links. Add buttons with 'links', e.g. [{\"label\": \"slides\", \"url\": \"...\"}].",
   "experience": [
     {
       "type": "Teaching",
@@ -428,7 +428,8 @@
       "org": "NYCU",
       "term": "Fall 2026",
       "instructor": "Yu-Lun Liu",
-      "url": ""
+      "url": "",
+      "links": []
     },
     {
       "type": "Teaching",
@@ -438,7 +439,8 @@
       "org": "NYCU",
       "term": "Spring 2025",
       "instructor": "Yi-Ting Chen",
-      "url": ""
+      "url": "",
+      "links": []
     }
   ],
   "cv": {
@@ -478,7 +480,7 @@
       {
         "dates": "2026/09 ~ Current",
         "ref": "Image and Video Generation",
-        "desc": ""
+        "desc": "I am in charge of Lab 3 on score distillation (SDS, VSD, SDI)."
       },
       {
         "dates": "2025/07 ~ 2025/08",
@@ -539,7 +541,7 @@
           "Dataset",
           "Project Page"
         ],
-        "desc": "VITRO reconstructs an object sealed in a transparent container of liquid, such as a museum specimen jar, from photos taken through the glass. It returns the object alone as 3D Gaussians that render at 394 FPS.",
+        "desc": "VITRO reconstructs an object sealed in a refractive container, such as a specimen jar or a resin block, from photos taken through it. It returns the object alone as 3D Gaussians that render at 394 FPS.",
         "role": "As first author, I designed and implemented the method, captured the real-world data, and ran the experiments."
       },
       {
@@ -570,7 +572,7 @@
         "dates": "2026/05 ~ 2026/06",
         "team": "Collab",
         "tags": "LLM",
-        "desc": "To balance cost and performance, we route each query with KNN and low-rank models. I implemented the Qwen feature extraction and the low-rank prediction."
+        "desc": "To balance cost and performance, we route each query to an LLM with KNN and low-rank models. I implemented the Qwen feature extraction and the low-rank prediction."
       },
       {
         "ref": "Analysis of TRELLIS",
@@ -578,7 +580,7 @@
         "dates": "2026/05 ~ 2026/06",
         "team": "Collab",
         "tags": "CV",
-        "desc": "We analyzed the limitations of TRELLIS and extended its downstream capabilities. I developed the SLAT-based pipelines for asset restyling and region editing."
+        "desc": "We analyzed the limitations of TRELLIS and extended its downstream capabilities. I developed the SLAT-based pipelines for both asset restyling and region editing."
       },
       {
         "ref": "Enhancing BrickGPT",

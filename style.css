@@ -294,6 +294,7 @@ ul.exp li {
 }
 .exp-text { flex: 1 1 auto; }
 .exp-note { color: var(--muted); }
+.exp-links { margin: 6px 0 4px; }
 
 /* ---- Cards (publications & projects) ---- */
 .card {

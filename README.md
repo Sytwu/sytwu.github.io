@@ -78,6 +78,7 @@ One list, grouped on the page under a heading per type, in order of first appear
 | term | "Fall 2026" | Left column, e.g. "Spring 2025" or "2027" |
 | instructor | "Prof. ..." | Shown as "(Instructor: ...)". Optional |
 | url | "https://..." | Links the code and name. Optional |
+| links[] | [{"label": "slides", "url": "https://..."}] | Buttons under the entry, same as card links. Optional |
 
 Newest first.
 

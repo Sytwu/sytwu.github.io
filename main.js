@@ -187,6 +187,7 @@
             parts.push(
               '<li><span class="exp-term">' + text(e.term || "") + '</span><span class="exp-text">' + line +
                 (e.instructor ? ' <span class="exp-note">(Instructor: ' + formatAuthors(e.instructor, data) + ")</span>" : "") +
+                linkButtons(e.links, "card-links exp-links") +
                 "</span></li>"
             );
           });
@@ -249,28 +250,22 @@
     if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
     if (p.description) out.push('<div class="card-desc">' + html(p.description) + "</div>");
-    if (Array.isArray(p.links) && p.links.length) {
-      out.push('<div class="card-links">');
-      out.push(
-        p.links
-          .filter((l) => l && l.url && l.label)
-          .map(
-            (l) =>
-              "<a href=\"" +
-              attr(l.url) +
-              '"' +
-              externalAttrs(l.url) +
-              ">" +
-              iconFor(l.label, l.icon) +
-              text(l.label) +
-              "</a>"
-          )
-          .join("")
-      );
-      out.push("</div>");
-    }
+    out.push(linkButtons(p.links, "card-links"));
     out.push("</div></div>");
     return out.join("");
+  }
+
+  // Row of link buttons (cards and experience entries). Empty when there are no usable links.
+  function linkButtons(links, cls) {
+    const usable = Array.isArray(links) ? links.filter((l) => l && l.url && l.label) : [];
+    if (!usable.length) return "";
+    return (
+      '<div class="' + cls + '">' +
+      usable
+        .map((l) => '<a href="' + attr(l.url) + '"' + externalAttrs(l.url) + ">" + iconFor(l.label, l.icon) + text(l.label) + "</a>")
+        .join("") +
+      "</div>"
+    );
   }
 
   function renderNav(data) {

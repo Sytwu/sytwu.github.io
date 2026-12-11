@@ -51,6 +51,7 @@ h2 span { color: #f0373a; }
 .dates { font-size: 9.4pt; }
 .line { font-size: 9.4pt; }
 .edu .line { font-size: 9.1pt; }
+.line, .ptitle { text-wrap: balance; }
 .desc { font-size: 8.2pt; margin-top: 0.3mm; }
 .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm 3.2mm; text-align: center; }
 .award { border: 1.2px solid #111; padding: 1.6mm 1.2mm; text-wrap: balance; font-size: 8.3pt; line-height: 1.3; }
