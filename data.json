@@ -19,8 +19,7 @@
     "weights": "download",
     "dataset": "database",
     "statistics": "chart",
-    "spec": "pdf",
-    "appendix": "pdf"
+    "spec": "pdf"
   },
   "me": "Li-Zhong Szu-Tu",
   "authorLinks": {
@@ -459,10 +458,6 @@
         {
           "label": "Spec",
           "url": "assets/teaching/Intro2AI-Spring2025-HW5-spec.pdf"
-        },
-        {
-          "label": "Appendix",
-          "url": "assets/teaching/Intro2AI-Spring2025-HW5-appendix.pdf"
         }
       ]
     }
