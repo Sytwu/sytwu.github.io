@@ -191,10 +191,10 @@
           .filter((e) => (e.type || "") === t)
           .forEach((e) => {
             const what = [e.code, e.name].filter(Boolean).map(text).join(" ");
-            let title = e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what;
-            if (e.instructor) title += ' <span class="title-note">(Instructor: ' + formatAuthors(e.instructor, data) + ")</span>";
+            const title = e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what;
+            const note = e.instructor ? "(Instructor: " + formatAuthors(e.instructor, data) + ")" : "";
             const where = [e.org, e.term].filter(Boolean).map(text).join(", ");
-            parts.push(card({ title: title, image: e.image, description: e.description, links: e.links }, where, data));
+            parts.push(card({ title: title, note: note, image: e.image, description: e.description, links: e.links }, where, data));
           });
         parts.push("</div>");
       });
@@ -254,7 +254,14 @@
     out.push("</div>");
     out.push('<div class="card-info">');
     // Title, authors and venue are grouped so phones can set them beside the thumbnail.
-    out.push('<div class="card-head"><div class="card-title">' + html(p.title || "") + "</div>");
+    // Phones cut the title text at two lines, so the full title also goes in a tooltip.
+    // The optional note (the instructor on teaching cards) stays outside the cut.
+    const t = html(p.title || "");
+    out.push(
+      '<div class="card-head"><div class="card-title"><span class="card-title-text" title="' + attr(t.replace(/<[^>]*>/g, "")) + '">' + t + "</span>" +
+        (p.note ? ' <span class="title-note">' + p.note + "</span>" : "") +
+        "</div>"
+    );
     if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
     out.push("</div>");

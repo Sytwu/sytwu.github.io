@@ -470,7 +470,7 @@ footer {
   h2 { font-size: 12px; margin-bottom: 10px; padding-bottom: 5px; }
   .section-note { margin: -4px 0 10px; font-size: 13px; }
   .bio { margin-top: 14px; }
-  .bio p { margin-bottom: 8px; }
+  .bio p { margin-bottom: 8px; text-align: center; }  /* centred like the header above */
   .affiliations { margin-top: 12px; }
   .affil-logo { width: 50px; height: 50px; }
   .affil-name { margin-top: 5px; font-size: 13px; }
@@ -504,6 +504,8 @@ footer {
   .card-thumb.noimg, .card-thumb:empty { height: 61px; }
   .card-desc, .card-links { grid-column: 1 / -1; }
   .card-title { font-size: 13.5px; line-height: 1.3; }
+  /* Long titles stop at two lines with an ellipsis; the note moves to its own line. */
+  .card-title-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .card-authors, .card-venue { font-size: 13px; }
   .card-authors, .card-venue { text-wrap: balance; }
   .card-authors a, .card-authors b { white-space: nowrap; }  /* never split a name */
