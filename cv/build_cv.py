@@ -78,7 +78,6 @@ h2 span { color: #f0373a; }
 .pub { margin-bottom: 2.4mm; }
 .pub .desc + .desc { margin-top: 1mm; }
 .pname { font-weight: 700; }
-.pmeta { font-style: italic; }
 """
 
 
@@ -184,8 +183,7 @@ def build(d, html_dir):
     for c in cv["projects"]:
         url = first_url(find(d["projects"], c["ref"], "title")["links"])
         name = f'<a href="{escape(url)}">{escape(c["name"])}</a>' if url else escape(c["name"])
-        title = f'<span class="pname">{name}</span> <span class="pmeta">- {escape(c["team"])}</span>'
-        projs.append(f'<div class="item">{row(title, c["dates"])}<p class="desc">{escape(c["desc"])}</p></div>')
+        projs.append(f'<div class="item">{row(f'<span class="pname">{name}</span>', c["dates"])}<p class="desc">{escape(c["desc"])}</p></div>')
     right.append(f'<section>{heading("SELECTED PROJECTS")}{"".join(projs)}</section>')
 
     return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{escape(me)} - CV</title>'

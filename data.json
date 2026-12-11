@@ -564,28 +564,24 @@
         "ref": "Illusion in Latent",
         "name": "Illusion in Latent",
         "dates": "2026/06 – 2026/07",
-        "team": "Solo",
         "desc": "Using latent-space and decode-encode transformations, I adapted visual anagrams and factorized diffusion to latent diffusion models, raising the CLIP score of hybrid effects by 4% and cutting peak VRAM to 14.2%."
       },
       {
         "ref": "Analysis of TRELLIS",
         "name": "Analysis of TRELLIS",
         "dates": "2026/05 – 2026/06",
-        "team": "Collab",
         "desc": "We analyzed the limitations of TRELLIS and extended its downstream capabilities. I developed the SLAT-based pipelines for both asset restyling and region editing."
       },
       {
         "ref": "Enhancing BrickGPT",
         "name": "Enhanced BrickGPT",
         "dates": "2026/04 – 2026/06",
-        "team": "Collab",
         "desc": "We improved the controllability and physical stability of BrickGPT. I developed the text-encoded visual token conditioning and the GRPO RL pipeline, improving mean IoU by 0.081 and stability by 73.8%."
       },
       {
         "ref": "SketchLM",
         "name": "SketchLM",
         "dates": "2026/04 – 2026/06",
-        "team": "Collab",
         "desc": "We developed an autoregressive model for text-driven vector sketch generation. I designed the pipeline architecture and handled both the model fine-tuning and the Gradio web UI."
       }
     ]

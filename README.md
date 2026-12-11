@@ -95,7 +95,7 @@ Newest first.
 ## CV
 
 assets/CV.pdf is generated from the same data.json. The CV-only content (about text, skills,
-education, awards, per-project dates and team) lives under the "cv" key, which the site ignores.
+education, awards, per-project dates) lives under the "cv" key, which the site ignores.
 Publications, projects and teaching entries are picked from the site data by title or course name.
 
 ```bash
