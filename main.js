@@ -262,7 +262,7 @@
         (p.note ? ' <span class="title-note">' + p.note + "</span>" : "") +
         "</div>"
     );
-    if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
+    if (p.authors) out.push('<div class="card-authors" title="' + attr(p.authors) + '">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
     out.push("</div>");
     if (p.description) out.push('<div class="card-desc">' + html(p.description) + "</div>");
