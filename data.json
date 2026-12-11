@@ -18,7 +18,9 @@
     "demo": "demo",
     "weights": "download",
     "dataset": "database",
-    "statistics": "chart"
+    "statistics": "chart",
+    "spec": "pdf",
+    "appendix": "pdf"
   },
   "me": "Li-Zhong Szu-Tu",
   "authorLinks": {
@@ -73,7 +75,7 @@
   ],
   "bio": [
     "I am an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I also received my B.S. from NYCU, where I was advised by Prof. Liu as well.",
-    "I am currently interested in (artistic) image generation and physically based 3D reconstruction through refraction."
+    "I am currently interested in (artistic) image generation and physically based 3D reconstruction."
   ],
   "affiliations": [
     {
@@ -429,7 +431,16 @@
       "term": "Fall 2026",
       "instructor": "Yu-Lun Liu",
       "url": "",
-      "links": []
+      "links": [
+        {
+          "label": "Slides",
+          "url": "assets/teaching/IVG-Fall2026-Lab3-Distillation-slides.pdf"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Sytwu/Lab3-Distillation"
+        }
+      ]
     },
     {
       "type": "Teaching",
@@ -440,7 +451,20 @@
       "term": "Spring 2025",
       "instructor": "Yi-Ting Chen",
       "url": "",
-      "links": []
+      "links": [
+        {
+          "label": "Slides",
+          "url": "assets/teaching/Intro2AI-Spring2025-HW5-slides.pdf"
+        },
+        {
+          "label": "Spec",
+          "url": "assets/teaching/Intro2AI-Spring2025-HW5-spec.pdf"
+        },
+        {
+          "label": "Appendix",
+          "url": "assets/teaching/Intro2AI-Spring2025-HW5-appendix.pdf"
+        }
+      ]
     }
   ],
   "cv": {
