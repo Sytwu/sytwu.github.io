@@ -28,7 +28,8 @@
     "Ting-Lin Wu": "https://morris0401.github.io/",
     "He Syu": "https://github.com/syu-he",
     "Yi-Ruei Liu": "https://shigon255.github.io/",
-    "Wei-Lun Chao": "https://sites.google.com/view/wei-lun-harry-chao"
+    "Wei-Lun Chao": "https://sites.google.com/view/wei-lun-harry-chao",
+    "Yi-Ting Chen": "https://sites.google.com/site/yitingchen0524/"
   },
   "nav": [
     {
@@ -417,7 +418,7 @@
     }
   ],
   "otherProjects": [],
-  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. TODO: the course code of Introduction to Artificial Intelligence is unknown, fill 'code' when known.",
+  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. Instructor names listed in authorLinks become links.",
   "experience": [
     {
       "type": "Teaching",
@@ -426,17 +427,17 @@
       "name": "Image and Video Generation",
       "org": "NYCU",
       "term": "Fall 2026",
-      "instructor": "",
+      "instructor": "Yu-Lun Liu",
       "url": ""
     },
     {
       "type": "Teaching",
       "role": "Teaching Assistant",
-      "code": "",
-      "name": "Introduction to Artificial Intelligence",
+      "code": "CSCS20007",
+      "name": "Intro. to Artificial Intelligence",
       "org": "NYCU",
       "term": "Spring 2025",
-      "instructor": "",
+      "instructor": "Yi-Ting Chen",
       "url": ""
     }
   ],
@@ -487,7 +488,7 @@
       },
       {
         "dates": "2025/02 ~ 2025/06",
-        "ref": "Introduction to Artificial Intelligence",
+        "ref": "Intro. to Artificial Intelligence",
         "desc": "I developed the homework assignment on generative AI, basing its design on the classic DDPM and DDIM papers and the recent Visual Anagrams paper."
       },
       {

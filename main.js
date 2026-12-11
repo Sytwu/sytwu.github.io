@@ -186,7 +186,7 @@
             ].filter(Boolean).join(", ");
             parts.push(
               '<li><span class="exp-term">' + text(e.term || "") + '</span><span class="exp-text">' + line +
-                (e.instructor ? ' <span class="exp-note">(Instructor: ' + text(e.instructor) + ")</span>" : "") +
+                (e.instructor ? ' <span class="exp-note">(Instructor: ' + formatAuthors(e.instructor, data) + ")</span>" : "") +
                 "</span></li>"
             );
           });
