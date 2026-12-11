@@ -6,6 +6,15 @@
   <title>Li-Zhong Szu-Tu | 司徒立中</title>
   <meta name="description" content="Personal website of Li-Zhong Szu-Tu, an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU)." />
   <link rel="icon" href="assets/favicons/sad_tako.ico" />
+  <!-- Set the theme before first paint: the saved choice, else the OS setting. -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />

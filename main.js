@@ -276,8 +276,36 @@
           return '<a href="' + attr(target) + '"' + externalAttrs(target) + ">" + text(n.label) + "</a>";
         })
         .join("") +
-      "</div></div>";
+      "</div>" +
+      '<button type="button" class="theme-toggle">' +
+      '<svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>' +
+      '<svg class="sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41L5.99 4.58zm12.37 12.37a1 1 0 0 0-1.41 1.41l1.06 1.06a1 1 0 0 0 1.41-1.41l-1.06-1.06zm1.06-10.96a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06zM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.06 1.06a1 1 0 0 0 1.41 1.41l1.06-1.06z"/></svg>' +
+      "</button></div>";
     nav.hidden = false;
+    setupThemeToggle(nav.querySelector(".theme-toggle"));
+  }
+
+  // The inline script in index.html sets the starting theme. The button flips it
+  // and saves the choice. Without a saved choice the page keeps following the OS.
+  function setupThemeToggle(btn) {
+    const root = document.documentElement;
+    const label = () =>
+      btn.setAttribute("aria-label", root.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    const apply = (t) => {
+      root.setAttribute("data-theme", t);
+      label();
+    };
+    label();
+    btn.addEventListener("click", () => {
+      const t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      apply(t);
+      try { localStorage.setItem("theme", t); } catch (e) {}
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e2) {}
+      if (!saved) apply(e.matches ? "dark" : "light");
+    });
   }
 
   // Inline SVG icons for social/header links, matched by label (case-insensitive).

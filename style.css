@@ -3,12 +3,47 @@
 :root {
   --text: #1a1a1a;
   --muted: #666;
+  --faint: #999;        /* affiliation dates */
   --link: #6941c6;      /* violet: 6.6:1 on white, 5.8:1 on --tint */
+  --on-link: #fff;      /* text on a violet fill (active filter) */
   --tint: #f3eefb;      /* highlighted cards */
   --tint-hover: #ece6f8; /* link-button hover */
   --rule: #e5e5e5;
+  --rule-hover: #ccc;
+  --bg: #fff;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --panel: #fafafa;     /* news frame */
+  --chip: #f4f4f4;      /* code, filter chips, empty thumbnails */
+  --button: #f0f0f0;    /* card link buttons */
+  --red: #d00000;
+  --error: #b00020;
+  --error-bg: #fff4f4;
+  --error-rule: #f2caca;
   --maxw: 960px;
   --nav-h: 52px;
+}
+
+/* Dark theme, set on <html> by the inline script in index.html. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e6edf3;
+  --muted: #9198a1;
+  --faint: #7d8590;
+  --link: #b197fc;
+  --on-link: #0d1117;
+  --tint: #1e1a2e;
+  --tint-hover: #2a2342;
+  --rule: #30363d;
+  --rule-hover: #6e7681;
+  --bg: #0d1117;
+  --nav-bg: rgba(13, 17, 23, 0.9);
+  --panel: #161b22;
+  --chip: #161b22;
+  --button: #21262d;
+  --red: #ff7b72;
+  --error: #ff7b72;
+  --error-bg: #25171c;
+  --error-rule: #6e2b2b;
 }
 
 * { box-sizing: border-box; }
@@ -21,7 +56,7 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  background: #fff;
+  background: var(--bg);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -44,7 +79,7 @@ a:hover { text-decoration: underline; }
 code {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.85em;
-  background: #f4f4f4;
+  background: var(--chip);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -54,7 +89,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--nav-bg);
   backdrop-filter: saturate(180%) blur(8px);
   -webkit-backdrop-filter: saturate(180%) blur(8px);
   border-bottom: 1px solid var(--rule);
@@ -83,6 +118,28 @@ code {
 }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--link); text-decoration: none; }
+.theme-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -6px;   /* optical alignment with the content edge */
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--link); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+/* Show the moon in light mode and the sun in dark mode. */
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
 
 /* Anchor targets clear the sticky nav */
 [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
@@ -192,6 +249,10 @@ h2 {
   transition: transform 0.15s;
 }
 .affil:hover .affil-logo img { transform: scale(1.05); }
+/* The NYCU and CPLab logos are navy and black on transparent and fade into the
+   dark background. Inverting the lightness keeps the hue and makes them light. */
+[data-theme="dark"] .affil-logo img[src$="NYCU.svg"],
+[data-theme="dark"] .affil-logo img[src$="CPLab.svg"] { filter: invert(1) hue-rotate(180deg); }
 .affil-name {
   margin-top: 10px;
   font-weight: 700;
@@ -208,7 +269,7 @@ h2 {
 .affil-dates {
   margin-top: 1px;
   font-size: 12px;
-  color: #999;
+  color: var(--faint);
 }
 
 /* ---- News ---- */
@@ -223,16 +284,16 @@ h2 {
   font-size: 13px;
   line-height: 1;
   color: var(--muted);
-  background: #f4f4f4;
+  background: var(--chip);
   border: 1px solid var(--rule);
   border-radius: 999px;
   padding: 6px 14px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.news-filter:hover { color: var(--text); border-color: #ccc; }
+.news-filter:hover { color: var(--text); border-color: var(--rule-hover); }
 .news-filter.is-active {
-  color: #fff;
+  color: var(--on-link);
   background: var(--link);
   border-color: var(--link);
 }
@@ -245,7 +306,7 @@ ul.news {
   padding: 14px 16px;
   border: 1px solid var(--rule);
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--panel);
 }
 ul.news li {
   display: flex;
@@ -305,7 +366,7 @@ ul.news li:last-child { margin-bottom: 0; }
 .card-thumb.noimg,
 .card-thumb:empty {
   height: 90px;
-  background: #f4f4f4;
+  background: var(--chip);
   border-radius: 6px;
 }
 .card-info { flex: 1 1 auto; min-width: 0; }
@@ -326,7 +387,7 @@ ul.news li:last-child { margin-bottom: 0; }
   gap: 7px;
   padding: 8px 14px;
   border-radius: 8px;
-  background: #f0f0f0;
+  background: var(--button);
   color: var(--text);
   font-weight: 500;
   line-height: 1;
@@ -340,14 +401,14 @@ ul.news li:last-child { margin-bottom: 0; }
 
 /* Reusable emphasis you can drop into any HTML-enabled field in data.json,
    e.g. venue/description: <span class="red-bold">Oral Presentation</span> */
-.red-bold { color: #d00000; font-weight: 700; font-style: normal; }
+.red-bold { color: var(--red); font-weight: 700; font-style: normal; }
 
 /* ---- States ---- */
 .loading { color: var(--muted); }
 .error {
-  color: #b00020;
-  background: #fff4f4;
-  border: 1px solid #f2caca;
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid var(--error-rule);
   padding: 16px;
   border-radius: 8px;
 }
@@ -369,8 +430,9 @@ footer {
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .nav-brand { display: none; }
-  .nav-inner { padding: 0 16px; }
+  .nav-inner { padding: 0 16px; gap: 6px; }
   .nav-links { margin-left: 0; gap: 12px; font-size: 14px; flex-wrap: nowrap; }
+  .theme-toggle { margin-left: auto; width: 28px; }  /* 5px glyph inset keeps the 12px link rhythm */
   .intro { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
   .avatar { width: 140px; height: 140px; }
   .links { text-align: center; }
@@ -380,4 +442,9 @@ footer {
   .news-date { flex-basis: auto; }
   .card { flex-direction: column; }
   .card-thumb { width: 100%; flex-basis: auto; }
+}
+
+/* Small phones (375 px): tighten the nav links so the theme button still fits. */
+@media (max-width: 380px) {
+  .nav-links { gap: 8px; }
 }
