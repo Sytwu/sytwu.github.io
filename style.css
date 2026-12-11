@@ -214,6 +214,7 @@ h2 {
   font-style: italic;
 }
 .bio p { margin: 0 0 14px; text-wrap: pretty; }
+.bio a { white-space: nowrap; }  /* keep a linked name such as Yu-Lun Liu whole */
 
 /* ---- Affiliations (logo + name + role + dates) ---- */
 .affiliations {
@@ -510,7 +511,6 @@ footer {
   .card-links { margin-top: 6px; gap: 6px; font-size: 12.5px; }
   .card-links a { gap: 5px; padding: 8px 8px; }  /* 30px tall; four buttons fit one row */
   .card-links:has(> :nth-child(5)) { max-width: 300px; }  /* five buttons split 3 + 2, not 4 + 1 */
-  .bio a { white-space: nowrap; }  /* keep a linked name such as Yu-Lun Liu whole */
 }
 
 /* Small phones (375 px): tighten the nav, header links and link buttons so each stays on one row. */

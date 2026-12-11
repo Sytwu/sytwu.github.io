@@ -79,8 +79,9 @@
     }
   ],
   "bio": [
-    "I am an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I also received my B.S. from NYCU, where I was advised by Prof. Liu as well.",
-    "I am currently interested in (artistic) image generation and physically based 3D reconstruction."
+    "I am an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>, who also advised me during my B.S. at NYCU.",
+    "I work on (artistic) image generation and physically based 3D reconstruction. I am drawn to problems with striking results or unusual data, such as objects sealed in specimen jars and resin blocks, or buildings that span centuries.",
+    "Side quest: publish a paper with the shortest possible title. Current record: 11 words."
   ],
   "affiliations": [
     {
