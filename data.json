@@ -423,7 +423,7 @@
       "instructor": "Yu-Lun Liu",
       "url": "",
       "image": "assets/teaching/IVG-Fall2026-Lab3-thumb.jpg",
-      "description": "I ran Lab 3 on score distillation, where students implement SDS, VSD and SDI.",
+      "description": "Lab 3, Distillation: students implement SDS, VSD and SDI, three ways to use a frozen text-to-image diffusion model to guide the optimization of an image.",
       "links": [
         {
           "label": "Slides",
@@ -444,7 +444,7 @@
       "instructor": "Yi-Ting Chen",
       "url": "",
       "image": "assets/teaching/Intro2AI-Spring2025-HW5-thumb.jpg",
-      "description": "I designed HW5, in which students train a diffusion model from scratch to generate anime faces and adapt a pretrained text-to-image model to create optical illusions.",
+      "description": "I designed HW5, Generative AI: students train a diffusion model from scratch to generate anime faces, then use a pretrained one to create optical illusions without training.",
       "links": [
         {
           "label": "Slides",

@@ -166,6 +166,7 @@ h1 {
   font-weight: 700;
   letter-spacing: -0.01em;
 }
+.nowrap { white-space: nowrap; }
 .subtitle {
   margin: 0 0 12px;
   color: var(--muted);
@@ -435,7 +436,8 @@ footer {
   .theme-toggle { margin-left: auto; width: 28px; }  /* 5px glyph inset keeps the 12px link rhythm */
   .intro { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
   .avatar { width: 140px; height: 140px; }
-  .links { text-align: center; }
+  .links { text-align: center; justify-content: center; column-gap: 12px; }  /* four links fit one row */
+  .news-filters { max-width: 320px; }  /* five chips split 3 + 2 instead of leaving one alone */
   .affiliations { justify-content: center; gap: 20px 0; }
   .affil { width: 114px; }  /* three logos fit one 342px row */
   ul.news li { flex-direction: column; gap: 0; }
@@ -444,7 +446,8 @@ footer {
   .card-thumb { width: 100%; flex-basis: auto; }
 }
 
-/* Small phones (375 px): tighten the nav links so the theme button still fits. */
+/* Small phones (375 px): tighten the nav and header links so each stays on one row. */
 @media (max-width: 380px) {
   .nav-links { gap: 8px; }
+  .links { column-gap: 8px; }
 }

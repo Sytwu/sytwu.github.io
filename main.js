@@ -39,7 +39,8 @@
       );
     }
     parts.push('<div class="intro-text">');
-    if (data.name) parts.push("<h1>" + text(data.name) + "</h1>");
+    // Keep "| 司徒立中" in one piece so a narrow screen breaks the heading before the bar.
+    if (data.name) parts.push("<h1>" + text(data.name).replace(/ (\| .+)$/, ' <span class="nowrap">$1</span>') + "</h1>");
     if (data.title) parts.push('<p class="subtitle">' + html(data.title) + "</p>");
 
     if (Array.isArray(data.links) && data.links.length) {
