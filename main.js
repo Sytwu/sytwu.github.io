@@ -253,9 +253,11 @@
     }
     out.push("</div>");
     out.push('<div class="card-info">');
-    out.push('<div class="card-title">' + html(p.title || "") + "</div>");
+    // Title, authors and venue are grouped so phones can set them beside the thumbnail.
+    out.push('<div class="card-head"><div class="card-title">' + html(p.title || "") + "</div>");
     if (p.authors) out.push('<div class="card-authors">' + formatAuthors(p.authors, data) + "</div>");
     if (subline) out.push('<div class="card-venue">' + html(subline) + "</div>");
+    out.push("</div>");
     if (p.description) out.push('<div class="card-desc">' + html(p.description) + "</div>");
     out.push(linkButtons(p.links, "card-links"));
     out.push("</div></div>");

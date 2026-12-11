@@ -495,16 +495,19 @@ footer {
   .bio p, .card-desc, .news-text { text-wrap: balance; }  /* no short last line on a narrow screen */
   ul.news li { flex-direction: column; gap: 0; }
   .news-date { flex-basis: auto; }
-  /* Cards: a desktop-sized thumbnail floats left and the text wraps around it. */
-  .card { display: flow-root; padding: 8px; margin: 0 -8px 8px; }
-  .card-thumb { float: left; width: 102px; margin: 3px 10px 3px 0; }
-  .card-thumb.noimg, .card-thumb:empty { height: 68px; }
-  .card-title { font-size: 14.5px; line-height: 1.35; }
+  /* Cards: thumbnail and title block side by side, then the description and
+     buttons at full width below them. */
+  .card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 10px; padding: 8px; margin: 0 -8px 8px; }
+  .card-info { display: contents; }
+  .card-thumb { width: auto; margin-top: 2px; }
+  .card-thumb.noimg, .card-thumb:empty { height: 61px; }
+  .card-desc, .card-links { grid-column: 1 / -1; }
+  .card-title { font-size: 13.5px; line-height: 1.3; }
   .card-authors, .card-venue { font-size: 13px; }
   .card-authors, .card-venue { text-wrap: balance; }
   .card-authors a, .card-authors b { white-space: nowrap; }  /* never split a name */
-  .card-desc { font-size: 13px; margin-top: 2px; }
-  .card-links { margin-top: 6px; gap: 6px; font-size: 12.5px; clear: both; }
+  .card-desc { font-size: 13px; margin-top: 6px; }
+  .card-links { margin-top: 6px; gap: 6px; font-size: 12.5px; }
   .card-links a { gap: 5px; padding: 8px 8px; }  /* 30px tall; four buttons fit one row */
   .card-links:has(> :nth-child(5)) { max-width: 300px; }  /* five buttons split 3 + 2, not 4 + 1 */
   .bio a { white-space: nowrap; }  /* keep a linked name such as Yu-Lun Liu whole */
