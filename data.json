@@ -1,6 +1,6 @@
 {
   "name": "Li-Zhong Szu-Tu | 司徒立中",
-  "title": "MS Student, National Yang Ming Chiao Tung University",
+  "title": "M.S. Student, National Yang Ming Chiao Tung University",
   "photo": "assets/profile.jpg",
   "email": "rain.sytwu@gmail.com",
   "_comment_authors": "Set 'me' to your own name — it is automatically bolded wherever it appears in any authors list. In 'authorLinks', map an author's exact name to their homepage and it becomes a link automatically. Both work without writing any HTML.",
@@ -24,7 +24,11 @@
   "authorLinks": {
     "Li-Zhong Szu-Tu": "https://sytwu.github.io/",
     "Yu-Lun Liu": "https://yulunalexliu.github.io/",
-    "Chia-Jui Chang": "https://louischang0126.github.io/"
+    "Chia-Jui Chang": "https://louischang0126.github.io/",
+    "Ting-Lin Wu": "https://morris0401.github.io/",
+    "He Syu": "https://github.com/syu-he",
+    "Yi-Ruei Liu": "https://shigon255.github.io/",
+    "Wei-Lun Chao": "https://sites.google.com/view/wei-lun-harry-chao"
   },
   "nav": [
     {
@@ -44,8 +48,8 @@
       "href": "#projects"
     },
     {
-      "label": "Others",
-      "href": "#other-projects"
+      "label": "Experience",
+      "href": "#experience"
     }
   ],
   "links": [
@@ -63,12 +67,12 @@
     },
     {
       "label": "CV",
-      "url": "assets/Resume_LZST_ver1.5.0.pdf"
+      "url": "assets/CV.pdf"
     }
   ],
   "bio": [
-    "I am a M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I also received my B.S. from NYCU, where I was likewise advised by the same Prof.",
-    "I am currently interested in (Artistic) Image Generation and 3D Reconstruction in Physics."
+    "I am an M.S. student in Computer Science at National Yang Ming Chiao Tung University (NYCU), advised by Prof. <a href=\"https://yulunalexliu.github.io/\">Yu-Lun Liu</a>. I also received my B.S. from NYCU, where I was advised by Prof. Liu as well.",
+    "I am currently interested in (artistic) image generation and physically based 3D reconstruction, such as recovering objects seen through refraction."
   ],
   "affiliations": [
     {
@@ -108,29 +112,34 @@
   ],
   "news": [
     {
+      "date": "Dec 2026",
+      "category": "Research",
+      "text": "<b>VITRO</b> is released on arXiv, together with its code and dataset."
+    },
+    {
       "date": "Jun 2026",
       "category": "Funny",
-      "text": "Awarded an <b>Honorary Doctorate</b> by Abide University for my contributions to Simplicity Theory, which anyone can apply for online, for free."
+      "text": "Awarded an <b>Honorary Doctorate</b> by Abide University for my contributions to Simplicity Theory. Anyone can apply for one online, for free."
     },
     {
       "date": "Apr 2026",
       "category": "Academic",
-      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the 2025 Fall semester."
+      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the Fall 2025 semester."
     },
     {
       "date": "Oct 2025",
       "category": "Research",
-      "text": "Gave an <b>Oral Presentation</b> for YearGuessr at the ICCV DataCV Workshop 2025."
+      "text": "Gave an <b>Oral Presentation</b> on YearGuessr at the ICCV DataCV Workshop 2025."
     },
     {
       "date": "Oct 2025",
       "category": "Academic",
-      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the 2024 Spring semester."
+      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the Spring 2025 semester."
     },
     {
       "date": "Jul 2025",
       "category": "Research",
-      "text": "Our YearGuessr was accepted as an <b>Oral Paper</b> at the ICCV DataCV Workshop 2025."
+      "text": "Our YearGuessr paper was accepted as an <b>Oral Paper</b> at the ICCV DataCV Workshop 2025."
     },
     {
       "date": "Jul 2025",
@@ -145,12 +154,12 @@
     {
       "date": "Feb 2025",
       "category": "Academic",
-      "text": "Served as a <b>Teaching Assistant</b> for Introduction to AI (Intro2AI) in the 2024 Spring semester."
+      "text": "Served as a <b>Teaching Assistant</b> for Introduction to AI (Intro2AI) in the Spring 2025 semester."
     },
     {
       "date": "Oct 2024",
       "category": "Academic",
-      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the 2023 Spring semester."
+      "text": "Received the <b>Academic Achievement Award</b> (Top 5%) for the Spring 2024 semester."
     },
     {
       "date": "Sep 2024",
@@ -179,6 +188,34 @@
     }
   ],
   "publications": [
+    {
+      "title": "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing",
+      "authors": "Li-Zhong Szu-Tu, Ting-Lin Wu, Chia-Jui Chang, He Syu, Yi-Ruei Liu, Wei-Lun Chao, Yu-Lun Liu",
+      "venue": "arXiv preprint, 2026",
+      "image": "",
+      "video": "assets/publications/VITRO.mp4",
+      "highlight": true,
+      "description": "Reconstructs an object sealed in a transparent container of liquid, such as a museum specimen jar, from photos taken through the glass, and returns the object alone as 3D Gaussians that render in real time (394 FPS).",
+      "links": [
+        {
+          "label": "Project Page",
+          "url": "https://sytwu.github.io/VITRO/",
+          "icon": "assets/favicons/VITRO.svg"
+        },
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.17345"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Sytwu/VITRO"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/Sytwu/VITRO"
+        }
+      ]
+    },
     {
       "title": "Beyond Memorization: A Multi-Modal Ordinal Regression Benchmark to Expose Popularity Bias in Vision-Language Models",
       "authors": "Li-Zhong Szu-Tu*, Ting-Lin Wu*, Chia-Jui Chang, He Syu, Yu-Lun Liu",
@@ -240,7 +277,7 @@
       ]
     },
     {
-      "title": "LLM Routing via KNN and Low Rank Prediction",
+      "title": "LLM Routing via KNN and Low-Rank Prediction",
       "role": "Intro. to Natural Language Processing, 2026",
       "image": "assets/projects/LLM-Routing.jpg",
       "video": "",
@@ -258,12 +295,12 @@
       ]
     },
     {
-      "title": "Analysis of TRELLIS for Image-to-3D Generation and SLAT-based Downstream Editing",
+      "title": "Analysis of TRELLIS for Image-to-3D Generation and SLAT-Based Downstream Editing",
       "role": "Computer Vision, 2026",
       "image": "",
       "video": "assets/projects/SLAT-Studio.mp4",
       "highlight": true,
-      "description": "Training-free 3D editing in TRELLIS's SLAT latent space, style transfer, region editing, inpainting, and interpolation from text prompts alone.",
+      "description": "Training-free 3D editing in TRELLIS's SLAT latent space, covering style transfer, region editing, inpainting, and interpolation from text prompts alone.",
       "links": [
         {
           "label": "project page",
@@ -285,7 +322,7 @@
       ]
     },
     {
-      "title": "Enhance BrickGPT with visual conditioning and GRPO-based RL post-training",
+      "title": "Enhancing BrickGPT with Visual Conditioning and GRPO-Based RL Post-Training",
       "role": "Deep Learning Lab, 2026",
       "image": "",
       "video": "assets/projects/Enhance-BrickGPT.mp4",
@@ -339,12 +376,12 @@
       ]
     },
     {
-      "title": "Enhance Extreme Super-Resolution via Scale Autoregression and Preference Alignment",
+      "title": "Enhancing Extreme Super-Resolution via Scale Autoregression and Preference Alignment",
       "role": "Reinforcement Learning, 2026",
       "image": "assets/projects/Enhance-CoZ.jpg",
       "video": "",
       "highlight": false,
-      "description": "Improves Chain-of-Zoom's extreme (256x) super-resolution with a GRPO-based Semantic Anchor Reward, fixing semantic drift across recursive upscaling.",
+      "description": "Improves Chain-of-Zoom's extreme (256×) super-resolution with a GRPO-based Semantic Anchor Reward, fixing semantic drift across recursive upscaling.",
       "links": [
         {
           "label": "project page",
@@ -379,20 +416,28 @@
       ]
     }
   ],
-  "otherProjects": [
+  "otherProjects": [],
+  "_comment_experience": "Experience: one entry per item, grouped on the page by 'type' (Teaching, Reviewing, ...) in order of first appearance. Empty fields render nothing. TODO: the course code of Introduction to Artificial Intelligence is unknown, fill 'code' when known.",
+  "experience": [
     {
-      "title": "An Example Other Project",
-      "role": "Course / side project, 2026",
-      "image": "",
-      "video": "",
-      "highlight": false,
-      "description": "Smaller projects, coursework, or things that don't quite fit above. Uses the same fields as Projects.",
-      "links": [
-        {
-          "label": "code",
-          "url": "#"
-        }
-      ]
+      "type": "Teaching",
+      "role": "Teaching Assistant",
+      "code": "CSIC30191",
+      "name": "Image and Video Generation",
+      "org": "NYCU",
+      "term": "Fall 2026",
+      "instructor": "",
+      "url": ""
+    },
+    {
+      "type": "Teaching",
+      "role": "Teaching Assistant",
+      "code": "",
+      "name": "Introduction to Artificial Intelligence",
+      "org": "NYCU",
+      "term": "Spring 2025",
+      "instructor": "",
+      "url": ""
     }
   ]
 }

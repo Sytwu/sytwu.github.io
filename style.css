@@ -270,6 +270,31 @@ ul.news li:last-child { margin-bottom: 0; }
 }
 .news-text { flex: 1 1 auto; }
 
+/* ---- Experience ---- */
+.exp-type {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+ul.exp {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+ul.exp:last-child { margin-bottom: 0; }
+ul.exp li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.exp-term {
+  flex: 0 0 110px;
+  color: var(--muted);
+  font-size: 15px;
+  padding-top: 1px;
+}
+.exp-text { flex: 1 1 auto; }
+.exp-note { color: var(--muted); }
+
 /* ---- Cards (publications & projects) ---- */
 .card {
   display: flex;
@@ -358,13 +383,16 @@ footer {
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .nav-brand { display: none; }
-  .nav-links { margin-left: 0; gap: 14px; }
+  .nav-inner { padding: 0 16px; }
+  .nav-links { margin-left: 0; gap: 12px; font-size: 14px; flex-wrap: nowrap; }
   .intro { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
   .avatar { width: 140px; height: 140px; }
   .links { text-align: center; }
   .affiliations { justify-content: center; gap: 20px; }
   ul.news li { flex-direction: column; gap: 0; }
   .news-date { flex-basis: auto; }
+  ul.exp li { flex-direction: column; gap: 0; }
+  .exp-term { flex-basis: auto; }
   .card { flex-direction: column; }
   .card-thumb { width: 100%; flex-basis: auto; }
 }

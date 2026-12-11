@@ -165,6 +165,36 @@
       parts.push("</div></section>");
     }
 
+    // ---- Experience (grouped by type: Teaching, Reviewing, ...) ----
+    if (Array.isArray(data.experience) && data.experience.length) {
+      parts.push('<section id="experience"><h2>Experience</h2>');
+      const types = [];
+      data.experience.forEach((e) => {
+        if (types.indexOf(e.type || "") === -1) types.push(e.type || "");
+      });
+      types.forEach((t) => {
+        if (t) parts.push('<h3 class="exp-type">' + text(t) + "</h3>");
+        parts.push('<ul class="exp">');
+        data.experience
+          .filter((e) => (e.type || "") === t)
+          .forEach((e) => {
+            const what = [e.code, e.name].filter(Boolean).map(text).join(" ");
+            const line = [
+              e.role ? "<b>" + text(e.role) + "</b>" : "",
+              e.url && what ? '<a href="' + attr(e.url) + '"' + externalAttrs(e.url) + ">" + what + "</a>" : what,
+              e.org ? text(e.org) : "",
+            ].filter(Boolean).join(", ");
+            parts.push(
+              '<li><span class="exp-term">' + text(e.term || "") + '</span><span class="exp-text">' + line +
+                (e.instructor ? ' <span class="exp-note">(Instructor: ' + text(e.instructor) + ")</span>" : "") +
+                "</span></li>"
+            );
+          });
+        parts.push("</ul>");
+      });
+      parts.push("</section>");
+    }
+
     // ---- Other Projects ----
     if (Array.isArray(data.otherProjects) && data.otherProjects.length) {
       parts.push('<section id="other-projects"><h2>Other Projects</h2><p class="section-note">🚧 Under construction — more coming soon! 🚧</p><div class="cards">');
