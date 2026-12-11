@@ -456,27 +456,59 @@ footer {
 
 /* ---- Responsive ---- */
 @media (max-width: 560px) {
-  body { font-size: 16px; }
+  /* Denser type and spacing so more fits on one phone screen. */
+  body { font-size: 15px; line-height: 1.5; }
+  main { padding: 20px 16px 16px; }
+  h1 { font-size: 24px; }
+  .subtitle { font-size: 15px; margin-bottom: 6px; text-wrap: balance; }
+  .links { margin-top: 8px; }
+  .links a { font-size: 14px; }
+  section { margin-top: 26px; }
+  h2 { font-size: 13px; margin-bottom: 12px; }
+  .section-note { margin: -4px 0 12px; }
+  .bio { margin-top: 18px; }
+  .bio p { margin-bottom: 10px; }
+  .affiliations { margin-top: 16px; }
+  .affil-logo { width: 56px; height: 56px; }
+  .affil-name { margin-top: 6px; font-size: 14px; }
+  .news-filters { margin-bottom: 10px; }
+  ul.news { padding: 10px 12px; }
+  ul.news li { margin-bottom: 6px; }
+  .news-date { font-size: 13px; }
+  .tabs { margin: -2px 0 8px; }
+  .exp-type { font-size: 15px; }
   .nav-brand { display: none; }
   .nav-inner { padding: 0 16px; gap: 6px; }
   .nav-links { margin-left: 0; gap: 12px; font-size: 14px; flex-wrap: nowrap; }
   .theme-toggle { margin-left: auto; width: 28px; }  /* 5px glyph inset keeps the 12px link rhythm */
   .intro { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-  .avatar { width: 140px; height: 140px; }
+  .avatar { width: 104px; height: 104px; }
   .links { text-align: center; justify-content: center; column-gap: 12px; }  /* four links fit one row */
   .news-filters { max-width: 320px; }  /* five chips split 3 + 2 instead of leaving one alone */
   .affiliations { justify-content: center; gap: 20px 0; }
   .affil { width: 114px; }  /* three logos fit one 342px row */
-  .bio p, .card-desc { text-wrap: balance; }  /* no short last line on a narrow screen */
+  .bio p, .card-desc, .news-text { text-wrap: balance; }  /* no short last line on a narrow screen */
   ul.news li { flex-direction: column; gap: 0; }
   .news-date { flex-basis: auto; }
-  .card { flex-direction: column; }
-  .card-thumb { width: 100%; flex-basis: auto; }
+  /* Cards: a desktop-sized thumbnail floats left and the text wraps around it. */
+  .card { display: flow-root; padding: 10px; margin: 0 -10px 10px; }
+  .card-thumb { float: left; width: 120px; margin: 4px 12px 4px 0; }
+  .card-thumb.noimg, .card-thumb:empty { height: 80px; }
+  .card-title { line-height: 1.4; }
+  .card-authors, .card-venue { font-size: 14px; }
+  .card-authors, .card-venue { text-wrap: balance; }
+  .card-authors a, .card-authors b { white-space: nowrap; }  /* never split a name */
+  .card-desc { font-size: 14px; margin-top: 2px; }
+  .card-links { margin-top: 8px; gap: 6px; font-size: 13px; clear: both; }
+  .card-links a { gap: 5px; padding: 9px 8px; }  /* 33px tall; four buttons fit one row */
+  .card-links:has(> :nth-child(5)) { max-width: 300px; }  /* five buttons split 3 + 2, not 4 + 1 */
+  .bio a { white-space: nowrap; }  /* keep a linked name such as Yu-Lun Liu whole */
 }
 
-/* Small phones (375 px): tighten the nav, header links and logos so each stays on one row. */
+/* Small phones (375 px): tighten the nav, header links and link buttons so each stays on one row. */
 @media (max-width: 380px) {
   .nav-links { gap: 8px; }
   .links { column-gap: 8px; }
-  .affiliations { margin-left: -8px; margin-right: -8px; }  /* 3 x 114px needs 342px */
+  .card-links { gap: 5px; }
+  .card-links a { padding: 9px 7px; }
 }
